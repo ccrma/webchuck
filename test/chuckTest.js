@@ -8,19 +8,12 @@ import { Chuck, HID, Gyro, Accel } from "../src/wc-bundle.js";
  * @param {Test} t Test instance
  * @param {Array} preloadFiles Files to preload
  * @param {AudioContext} audioContext Optional AudioContext
-<<<<<<< HEAD
- * @returns {Promise<Chuck>}
- */
-async function setupChuck(t, preloadFiles = [], audioContext = undefined) {
-  const aChuck = await Chuck.init(preloadFiles, audioContext, undefined, "../src/");
-=======
  * @param {string} whereIsChuck Optional custom url to your WebChucK `src` folder
  * @returns {Promise<Chuck>}
  * @throws Error if Chuck.init fails. Caller is responsible for cleaning up any created AudioContext.
  */
 async function setupChuck(t, preloadFiles = [], audioContext = undefined, whereIsChuck = "../src/") {
   const aChuck = await Chuck.init(preloadFiles, audioContext, undefined, whereIsChuck);
->>>>>>> 94c8707d02d7f48c0d3a90e1042202e184b87887
   t.setChuckPrint(aChuck);
   t.addTeardown(() => aChuck.context.close());
   return aChuck;
@@ -616,8 +609,6 @@ TestSuite.test("Accel - Accelerometer", async (t) => {
   t.assert(passed, "Should have received accel input");
 });
 
-<<<<<<< HEAD
-=======
 TestSuite.test("Is WebChucK available globally?", async (t) => {
   try {
     t.print("Testing if we can load WebChucK WASM + JS from Stanford CCRMA...");
@@ -652,7 +643,6 @@ TestSuite.test("WebChucK malformed URL: Catch error success", async (t) => {
   t.assert(errorThrown, "Should have thrown an error for invalid URL");
 });
 
->>>>>>> 94c8707d02d7f48c0d3a90e1042202e184b87887
 TestSuite.test("ChucK VM operations, parameters, and version", async (t) => {
   const aChuck = await setupChuck(t);
 
@@ -663,10 +653,6 @@ TestSuite.test("ChucK VM operations, parameters, and version", async (t) => {
   t.print("now: " + (await aChuck.now()));
 });
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 94c8707d02d7f48c0d3a90e1042202e184b87887
 //==============================================================================
 // WebChucK Test Suite Main
 //==============================================================================
