@@ -13,7 +13,7 @@ function updateVersion(version) {
 // });
 
 // hardcode latest version number
-updateVersion("1.2.11");
+updateVersion("1.2.12");
 
 
 //-----------------------------------------------------------------------------
