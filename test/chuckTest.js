@@ -653,7 +653,6 @@ TestSuite.test("ChucK VM operations, parameters, and version", async (t) => {
   t.print("now: " + (await aChuck.now()));
 });
 
-
 //==============================================================================
 // WebChucK Test Suite Main
 //==============================================================================
